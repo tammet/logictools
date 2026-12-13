@@ -366,9 +366,10 @@ var Module={
   },
   printErr:function(e){
     arguments.length>1 && (e=Array.prototype.slice.call(arguments).join(" "));
-    if ((JSON.stringify(e)).includes("abort(OOM)")) {
+    // "abort(OOM)" from the emscripten of 2020, "Aborted(OOM)" from the later ones
+    if ((JSON.stringify(e)).includes("abort(OOM)") || (JSON.stringify(e)).includes("Aborted(OOM)")) {
       location.reload();
-    } else if ((JSON.stringify(e)).includes("index out of bounds")) {
+    } else if ((JSON.stringify(e)).includes("out of bounds")) { // index or memory access
       location.reload();
     } else if ((JSON.stringify(e)).includes("timeout")) {
       location.reload();
